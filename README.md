@@ -47,11 +47,11 @@ WHERE f.length > avr_length.avr_length;
 `Решение:`
 ```
 SELECT 
-	MONTH(pey.payment_date) AS pey_month,
+	DATE_FORMAT(pey.payment_date, '%M.%Y') AS pey_date,
 	SUM(pey.amount) AS pey_sum,
 	COUNT(pey.rental_id) AS quantity_rental
 FROM sakila.payment pey
-GROUP BY pey_month
+GROUP BY pey_date
 ORDER BY pey_sum DESC
 LIMIT 1;
 ```
